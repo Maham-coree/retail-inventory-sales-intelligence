@@ -11,7 +11,7 @@ the application has not been deployed.
 3. Set the start command exactly to:
 
    ```sh
-   python -m uvicorn app.main:app --host 0.0.0.0 --port $PORT
+   python -m alembic upgrade head && python -m uvicorn app.main:app --host 0.0.0.0 --port $PORT
    ```
 
 4. Configure `APP_ENV=production`, `DATABASE_URL`, a cryptographically random
@@ -21,8 +21,9 @@ the application has not been deployed.
    the psycopg driver form and include `sslmode=require`, for example
    `postgresql+psycopg://USER:PASSWORD@HOST/DB?sslmode=require`. Keep values in
    the provider's secret settings, not in logs or documentation.
-6. Provision the approved base `retail` schema, then apply the additive Alembic
-   revisions and seed/replace app users under an explicit production policy.
+6. Provision the approved base `retail` schema and seed/replace app users under
+   an explicit production policy. The start command applies pending additive
+   Alembic revisions before Uvicorn starts.
 
 ## Separate Vercel frontend
 

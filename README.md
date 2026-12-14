@@ -19,6 +19,7 @@ This system keeps one live record of stock per store and works out the rest from
 - Keeps a stock ledger of every movement: sale, purchase, adjustment.
 - Shows a dashboard with sales, stock value, top products and what needs reordering.
 - Has a Reports page where each query is shown as relational algebra, as SQL, with its result and its `EXPLAIN` plan.
+- Includes an authenticated Retail Assistant panel for role-aware stock and sales questions, product lookups, and guided help; it works without an external AI service.
 - Includes two labs for demonstrating transactions (commit, rollback, savepoints, locks, deadlocks, isolation levels) and query optimization (before and after an index).
 - Login with role-based access for admin, manager and cashier.
 
@@ -144,13 +145,25 @@ A request without a token gets `401`. A valid token without permission gets `403
 
 The API is documented automatically by FastAPI. On `/docs`, click **Authorize** and sign in with a demo account, then try any endpoint with **Try it out**. Typical status codes are `200` and `201` for success, `204` for a delete, `401` and `403` for access problems, `404` for a missing record, `409` for a conflict (for example a duplicate SKU) and `422` for invalid input.
 
+The authenticated assistant endpoints are `POST /chatbot/message`,
+`GET /chatbot/suggestions`, `POST /chatbot/feedback`, and
+`GET /chatbot/history?limit=20`. `GET /chatbot/stats` is admin-only. See
+[`docs/CHATBOT.md`](docs/CHATBOT.md) for role access, configuration, and examples.
+
 ## Tests, linting and migrations
 
-From the `fastapi_backend` folder:
+From the repository root, activate the project virtual environment and run tests:
 
 ```powershell
-python -m pytest -q          # unit and integration tests (integration tests need the local database)
-python -m ruff check .       # lint
+.\.venv\Scripts\Activate.ps1
+python -m pytest -q          # unit and integration tests (integration tests need PostgreSQL)
+```
+
+For linting and migrations, change to `fastapi_backend` first:
+
+```powershell
+cd fastapi_backend
+python -m ruff check .
 python -m alembic current    # which migration the database is on
 python -m alembic downgrade -1
 python -m alembic upgrade head

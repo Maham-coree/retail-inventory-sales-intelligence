@@ -12,8 +12,30 @@ export default async function dashboardPage(target, api) {
   const Chart = window.Chart;
   if (Chart) {
     const chart = (id, type, labels, values, color) => new Chart(document.getElementById(id), {
-      type, data: { labels, datasets: [{ label: "Value", data: values, backgroundColor: color, borderColor: color, tension: .3 }] },
-      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: type === "doughnut" } } }
+      type,
+      data: { labels, datasets: [{
+        label: "Value", data: values, backgroundColor: color, borderColor: color,
+        borderWidth: type === "line" ? 3 : 1, borderRadius: type === "bar" ? 5 : 0,
+        pointRadius: type === "line" ? 3 : 0, pointHoverRadius: 5, tension: .35
+      }] },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        animation: { duration: 650, easing: "easeOutQuart" },
+        cutout: type === "doughnut" ? "70%" : undefined,
+        plugins: {
+          legend: {
+            display: type === "doughnut",
+            position: "bottom",
+            labels: { color: "#65738a", usePointStyle: true, pointStyle: "circle", boxWidth: 8, padding: 18, font: { size: 10 } }
+          },
+          tooltip: { backgroundColor: "#172741", titleColor: "#fff", bodyColor: "#dce5f2", padding: 11, cornerRadius: 8 }
+        },
+        scales: type === "doughnut" ? {} : {
+          x: { grid: { display: false }, border: { display: false }, ticks: { color: "#78859a", font: { size: 10 } } },
+          y: { beginAtZero: true, grid: { color: "#edf1f6" }, border: { display: false }, ticks: { color: "#78859a", font: { size: 10 } } }
+        }
+      }
     });
     chart("daily-chart", "line", data.sales_per_day.map(row => String(row.day)), data.sales_per_day.map(row => Number(row.revenue)), "#315fa8");
     chart("top-chart", "bar", data.top_products.map(row => row.product_name), data.top_products.map(row => Number(row.revenue)), "#4b81c9");

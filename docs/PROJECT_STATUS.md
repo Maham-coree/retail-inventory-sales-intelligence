@@ -73,3 +73,15 @@ This checklist tracks verified completion of the requested work. Checked boxes i
 - [x] Map every section 12 term in `TERMS_MAPPING.md`.
 - [x] Verify migrations, lint, tests, app startup, role smoke tests, and frontend behavior.
 - [x] Record remaining manual steps and final outcome.
+
+## Chatbot
+- [x] Confirmed app structure: routers, services, repositories, models, schemas, and `static/{js,css}` exist; no chatbot files or routes exist yet.
+- [x] Confirmed auth uses `get_current_user` in `app/deps.py`, sessions use `get_db` in `app/database.py`, and `HTTPException`/`db_error` are the established error patterns.
+- [x] Confirmed Alembic head and current database revision are both `0005_add_barcode`; the chatbot migration must follow that revision.
+- [x] Confirmed frontend uses the same-origin `api` wrapper in `static/js/api.js`; authenticated pages are rendered by the hash-based shell in `static/js/main.js`.
+- [x] Verified real sidebar labels: Dashboard, Products, Categories, Suppliers, Stores, Customers, Employees, Inventory, Sales & POS, Purchase Orders, Reorder Alerts, Stock Ledger, Reports & SQL, Users, Database Design, Transactions Lab, and Optimization Lab.
+- [x] Verified live `retail` objects and chatbot-relevant view columns: `v_stock_status`, `v_reorder_list`, `v_daily_sales`, `v_monthly_revenue`, `v_product_performance`, and `app_users`.
+- [x] Add chatbot settings, parameterized repository queries, intent matching, knowledge base, authenticated routes, additive Alembic migration, and backend tests.
+- [x] Add the responsive, accessible chatbot panel to the existing SPA with role-aware suggestions, safe rendering, feedback, and history.
+- [x] Document chatbot behavior, security, migration deployment, intents, and the verified UI workflow.
+- [x] Run app import, Alembic checks, Ruff, unit tests, and database integration tests; tick only checks actually completed.

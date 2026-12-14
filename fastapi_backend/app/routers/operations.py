@@ -444,9 +444,10 @@ def dashboard_summary(
 ) -> dict[str, Any]:
     daily = _query_rows(
         db,
+        "SELECT day, revenue FROM ("
         "SELECT sale_date::date AS day, SUM(total_amount) AS revenue "
-        "FROM retail.sales WHERE sale_date >= current_date - interval '29 days' "
-        "GROUP BY sale_date::date ORDER BY day",
+        "FROM retail.sales GROUP BY sale_date::date ORDER BY day DESC LIMIT 30"
+        ") AS recent_sales ORDER BY day",
     )
     top = _query_rows(
         db,

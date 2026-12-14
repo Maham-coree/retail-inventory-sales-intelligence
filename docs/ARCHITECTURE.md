@@ -58,6 +58,17 @@ and checks that the associated account remains active. Role dependencies enforce
 admin, manager, and cashier route access. The token is never treated as proof
 that a user is still active without checking the database.
 
+## Retail Assistant
+
+The authenticated assistant panel is mounted by the SPA shell and uses the
+shared API wrapper. Its router delegates to a deterministic intent service,
+role-filtered JSON guides, cached catalog matching, and parameterized repository
+queries over the existing `retail` views. `retail.chat_messages` stores only the
+current user's redacted message, reply, intent, and optional feedback; history
+and feedback are scoped to that user. The optional external LLM fallback is off
+by default and receives only a redacted question plus a role-visible guide.
+See `CHATBOT.md` for the endpoints and intent/role matrix.
+
 ## Local and server concepts
 
 The local app is a client-server system: the browser is the frontend client,

@@ -2,6 +2,7 @@
 
 import uuid
 from collections.abc import Generator
+from datetime import date
 
 import pytest
 from sqlalchemy import text
@@ -55,6 +56,32 @@ def test_login_for_each_role(client) -> None:
         result = client.post("/auth/login", data={"username": username, "password": password})
         assert result.status_code == 200
         assert result.json()["user"]["role"] == role
+
+
+def test_dashboard_daily_sales_for_admin_and_manager(client) -> None:
+    with SessionLocal() as db:
+        rows = db.execute(
+            text(
+                "SELECT day, revenue FROM ("
+                "SELECT sale_date::date AS day, SUM(total_amount) AS revenue "
+                "FROM retail.sales GROUP BY sale_date::date ORDER BY day DESC LIMIT 30"
+                ") AS recent_sales ORDER BY day"
+            )
+        ).mappings().all()
+    expected = [(row["day"], float(row["revenue"])) for row in rows]
+
+    for username, password in (("admin", "Admin@123"), ("manager", "Manager@123")):
+        headers = {"Authorization": f"Bearer {token(client, username, password)}"}
+        response = client.get("/dashboard/summary", headers=headers)
+        assert response.status_code == 200
+
+        daily = response.json()["sales_per_day"]
+        assert daily == sorted(daily, key=lambda row: row["day"])
+        chart_points = [
+            (date.fromisoformat(row["day"]), float(row["revenue"]))
+            for row in daily
+        ]
+        assert chart_points == expected
 
 
 def test_product_create_read_update_delete_and_duplicate(client) -> None:
