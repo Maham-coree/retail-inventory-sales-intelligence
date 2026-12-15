@@ -92,6 +92,7 @@ function statusClass(status) {
 export default async function rubricMapPage(target) {
   const total = criteria.reduce((sum, item) => sum + item.marks, 0);
   target.innerHTML = `
+    <div class="public-rubric-page"><header class="public-nav"><a class="public-brand" href="#home"><span class="public-brand-mark">R</span><span><strong>Retail IMS</strong><small>Inventory &amp; Sales Intelligence</small></span></a><nav><a class="public-nav-link" href="#home">Welcome</a><a class="public-signin" href="#login">Sign in <span aria-hidden="true">→</span></a></nav></header><main class="public-rubric-content">
     ${pageHeading("DBMS rubric map")}
     <section class="panel rubric-intro">
       <div class="rubric-eyebrow">PROJECT ASSESSMENT GUIDE</div>
@@ -129,5 +130,7 @@ export default async function rubricMapPage(target) {
       </div>
       <p class="muted">The status describes where evidence currently exists; it is not a claim that marks have been awarded.</p>
     </section>
+
+    </main><footer class="public-footer"><span>Retail Inventory &amp; Sales Intelligence System</span><span>Database Management Systems Project</span></footer></div>
   `;
 }
