@@ -2,6 +2,7 @@ import { api, authStore } from "./api.js";
 import { mountChatbot, unmountChatbot } from "./chatbot.js";
 import { escapeHtml, toast, skeleton } from "./ui.js";
 import loginPage from "./pages/login.js";
+import homePage from "./pages/home.js";
 import dashboardPage from "./pages/dashboard.js";
 import productsPage from "./pages/products.js";
 import categoriesPage from "./pages/categories.js";
@@ -26,11 +27,11 @@ const sections = [
   ["MANAGEMENT", [["products", "Products", "admin manager cashier"], ["categories", "Categories", "admin manager cashier"], ["suppliers", "Suppliers", "admin manager cashier"], ["stores", "Stores", "admin manager cashier"], ["customers", "Customers", "admin manager cashier"], ["employees", "Employees", "admin manager"]]],
   ["SALES", [["inventory", "Inventory", "admin manager cashier"], ["sales", "Sales & POS", "admin manager cashier"], ["purchase-orders", "Purchase Orders", "admin manager"], ["reorder-alerts", "Reorder Alerts", "admin manager cashier"], ["stock-ledger", "Stock Ledger", "admin manager"]]],
   ["ANALYTICS", [["reports", "Reports & SQL", "admin manager"]]],
-  ["ADMIN", [["users", "Users", "admin"], ["database-design", "Database Design", "admin manager cashier"], ["rubric-map", "Rubric Map", "admin manager cashier"]]],
+  ["ADMIN", [["users", "Users", "admin"], ["database-design", "Database Design", "admin manager cashier"]]],
   ["DEVELOPER", [["transactions-lab", "Transactions Lab", "admin"], ["optimization-lab", "Optimization Lab", "admin"]]]
 ];
 const pages = {
-  login: loginPage, dashboard: dashboardPage, products: productsPage,
+  login: loginPage, home: homePage, dashboard: dashboardPage, products: productsPage,
   categories: categoriesPage, suppliers: suppliersPage, stores: storesPage,
   customers: customersPage, employees: employeesPage, inventory: inventoryPage,
   sales: salesPage, "purchase-orders": purchaseOrdersPage,
@@ -59,7 +60,21 @@ function renderShell() {
 }
 
 async function renderRoute() {
-  const route = location.hash.slice(1) || (authStore.token ? "dashboard" : "login");
+  const route = location.hash.slice(1) || (authStore.token ? "dashboard" : "home");
+  if (!authStore.token && (route === "home" || route === "rubric-map")) {
+    unmountChatbot();
+    const target = document.querySelector("#app");
+    target.innerHTML = '<main id="public-view"></main>';
+    await (route === "home" ? homePage : rubricMapPage)(document.querySelector("#public-view"), api, null);
+    return;
+  }
+  if (route === "home" && authStore.token) { location.hash = "#dashboard"; return; }
+  if (route === "rubric-map") {
+    unmountChatbot();
+    document.querySelector("#app").innerHTML = '<main id="public-view"></main>';
+    await rubricMapPage(document.querySelector("#public-view"), api, authStore.user);
+    return;
+  }
   if (route === "login" || !authStore.token) {
     if (authStore.token && route === "login") { location.hash = "#dashboard"; return; }
     renderShell();
