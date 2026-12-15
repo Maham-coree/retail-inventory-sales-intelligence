@@ -115,7 +115,7 @@ export default async function rubricMapPage(target) {
           <p class="rubric-evidence">${item.evidence}</p>
           <div class="rubric-card-bottom">
             <span class="rubric-marks">${item.marks} <small>marks</small></span>
-            <a class="rubric-link" href="#${item.route}">View ${item.label} <span aria-hidden="true">→</span></a>
+            <a class="rubric-link" href="#login">Sign in to explore <span aria-hidden="true">→</span></a>
           </div>
         </article>
       `).join("")}
