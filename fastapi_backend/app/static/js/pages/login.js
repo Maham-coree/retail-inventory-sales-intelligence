@@ -33,7 +33,7 @@ export default async function loginPage(target, api) {
         </div>
         <div class="login-story-footer"><span>One workspace for your retail business</span><span class="login-footer-line"></span></div>
       </section>
-      <section class="login-main">
+      <section class="login-main">\n        <a class="login-home-link" href="#home">← Back to welcome page</a>
         <form class="login-card" aria-label="Sign in to Retail IMS">
           <span class="login-form-eyebrow">YOUR WORKSPACE</span>
           <h2>Welcome back</h2>
