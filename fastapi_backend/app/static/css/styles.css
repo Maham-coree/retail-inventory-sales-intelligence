@@ -668,3 +668,16 @@ tbody td{color:#34445c}
  .public-rubric-callout h2{font-size:18px}
  .public-footer{padding:17px 19px;flex-direction:column}
 }
+
+
+.public-rubric-page{min-height:100vh;background:#f5f7fb}
+.public-rubric-content{max-width:1130px;margin:0 auto;padding:26px 30px 48px}
+.public-rubric-content .page-heading{margin-bottom:18px}
+.public-rubric-content .page-heading h2{font-size:23px;letter-spacing:-.03em}
+.public-rubric-content .rubric-intro{padding:25px}
+.public-rubric-content .rubric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:680px){
+ .public-rubric-content{padding:19px 14px 34px}
+ .public-rubric-content .rubric-grid{grid-template-columns:minmax(0,1fr)}
+ .public-rubric-content .rubric-intro{padding:18px}
+}
