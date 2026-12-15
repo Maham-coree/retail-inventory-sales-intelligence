@@ -18,6 +18,7 @@ import reportsPage from "./pages/reports.js";
 import transactionsLabPage from "./pages/transactions-lab.js";
 import optimizationLabPage from "./pages/optimization-lab.js";
 import designPage from "./pages/database-design.js";
+import rubricMapPage from "./pages/rubric-map.js";
 import usersPage from "./pages/users.js";
 
 const sections = [
@@ -25,7 +26,7 @@ const sections = [
   ["MANAGEMENT", [["products", "Products", "admin manager cashier"], ["categories", "Categories", "admin manager cashier"], ["suppliers", "Suppliers", "admin manager cashier"], ["stores", "Stores", "admin manager cashier"], ["customers", "Customers", "admin manager cashier"], ["employees", "Employees", "admin manager"]]],
   ["SALES", [["inventory", "Inventory", "admin manager cashier"], ["sales", "Sales & POS", "admin manager cashier"], ["purchase-orders", "Purchase Orders", "admin manager"], ["reorder-alerts", "Reorder Alerts", "admin manager cashier"], ["stock-ledger", "Stock Ledger", "admin manager"]]],
   ["ANALYTICS", [["reports", "Reports & SQL", "admin manager"]]],
-  ["ADMIN", [["users", "Users", "admin"], ["database-design", "Database Design", "admin manager cashier"]]],
+  ["ADMIN", [["users", "Users", "admin"], ["database-design", "Database Design", "admin manager cashier"], ["rubric-map", "Rubric Map", "admin manager cashier"]]],
   ["DEVELOPER", [["transactions-lab", "Transactions Lab", "admin"], ["optimization-lab", "Optimization Lab", "admin"]]]
 ];
 const pages = {
@@ -36,7 +37,7 @@ const pages = {
   "reorder-alerts": reorderPage, "stock-ledger": ledgerPage,
   reports: reportsPage, "transactions-lab": transactionsLabPage,
   "optimization-lab": optimizationLabPage, "database-design": designPage,
-  users: usersPage
+  "rubric-map": rubricMapPage, users: usersPage
 };
 const titles = Object.fromEntries(sections.flatMap(([, links]) => links.map(([id, label]) => [id, label])));
 
