@@ -2,82 +2,72 @@ import { pageHeading } from "../ui.js";
 
 const criteria = [
   {
-    name: "Problem definition & business rules",
-    marks: 5,
-    status: "Documented",
-    evidence: "Retail stock-outs and dead stock are addressed through store-level inventory, reorder thresholds, sales and purchasing rules.",
+    name: "Business workflows & rules",
+    status: "Implemented",
+    evidence: "Store-level stock tracking, reorder thresholds, sales and purchasing workflows help retailers manage day-to-day operations.",
     route: "dashboard",
     label: "Dashboard"
   },
   {
-    name: "ER model & relationships",
-    marks: 10,
+    name: "Data model & relationships",
     status: "Documented",
-    evidence: "Entities, attributes, primary relationships and cardinalities are described in the database design documentation.",
+    evidence: "The data model connects products, stores, inventory, suppliers, customers, sales and purchasing records through defined relationships.",
     route: "database-design",
     label: "Database Design"
   },
   {
-    name: "Relational schema, keys & constraints",
-    marks: 10,
+    name: "Data integrity & constraints",
     status: "Implemented",
-    evidence: "PostgreSQL tables use primary/foreign keys, composite inventory identity, uniqueness and data-integrity constraints.",
+    evidence: "Primary keys, foreign keys, uniqueness rules and validation constraints help keep business records consistent.",
     route: "database-design",
     label: "Database Design"
   },
   {
-    name: "Normalization & dependency concepts",
-    marks: 10,
+    name: "Structured database design",
     status: "Documented",
-    evidence: "The design notes explain functional dependencies and normalization; the inventory table demonstrates a composite-key relationship.",
+    evidence: "The database design documentation explains functional dependencies, normalization and the reasoning behind key relationships.",
     route: "database-design",
     label: "Database Design"
   },
   {
-    name: "SQL & relational algebra",
-    marks: 15,
+    name: "SQL insights & reporting",
     status: "Demonstrated",
-    evidence: "The Reports page presents relational-algebra operations alongside SQL queries, results and query plans.",
+    evidence: "Business reports pair relational operations with SQL queries, returned results and query execution plans.",
     route: "reports",
     label: "Reports & SQL"
   },
   {
-    name: "CRUD & application integration",
-    marks: 10,
+    name: "Operational record management",
     status: "Implemented",
-    evidence: "The web application manages products, categories, suppliers, stores, customers, employees, inventory, sales and purchase orders through the API.",
+    evidence: "The application supports product, category, supplier, store, customer, employee, inventory, sales and purchase-order records.",
     route: "products",
     label: "Products"
   },
   {
-    name: "Transactions & ACID behaviour",
-    marks: 10,
+    name: "Reliable transaction processing",
     status: "Demonstrated",
-    evidence: "The isolated transactions lab demonstrates commit, rollback, savepoints, isolation, locks and constraint errors. Sales also update stock within a transaction.",
+    evidence: "Transaction workflows demonstrate commit, rollback, savepoints, isolation and locking. Sales update stock within a transaction.",
     route: "transactions-lab",
     label: "Transactions Lab"
   },
   {
-    name: "Authentication & role-based access",
-    marks: 10,
+    name: "Secure access & user roles",
     status: "Implemented",
-    evidence: "Authenticated access is provided for Admin, Manager and Cashier roles, with role-specific navigation and permissions.",
+    evidence: "Admin, Manager and Cashier accounts have authenticated access with role-specific permissions and navigation.",
     route: "dashboard",
-    label: "Role-based Dashboard"
+    label: "Role-based Access"
   },
   {
-    name: "Indexing & query performance",
-    marks: 10,
+    name: "Query optimization",
     status: "Demonstrated",
-    evidence: "The optimization lab compares query plans and execution times before and after a B-tree index.",
+    evidence: "The optimization lab compares query plans and execution performance before and after indexing.",
     route: "optimization-lab",
     label: "Optimization Lab"
   },
   {
-    name: "Reports, validation & documentation",
-    marks: 10,
+    name: "Business visibility & documentation",
     status: "Demonstrated",
-    evidence: "Business reports, database documentation and automated tests support the project; this map connects the assessment areas to existing evidence.",
+    evidence: "Dashboards, reports, technical documentation and validation tests provide visibility into system behaviour and data.",
     route: "reports",
     label: "Reports"
   }
@@ -90,47 +80,43 @@ function statusClass(status) {
 }
 
 export default async function rubricMapPage(target) {
-  const total = criteria.reduce((sum, item) => sum + item.marks, 0);
   target.innerHTML = `
     <div class="public-rubric-page"><header class="public-nav"><a class="public-brand" href="#home"><span class="public-brand-mark">R</span><span><strong>Retail IMS</strong><small>Inventory &amp; Sales Intelligence</small></span></a><nav><a class="public-nav-link" href="#home">Welcome</a><a class="public-signin" href="#login">Sign in <span aria-hidden="true">→</span></a></nav></header><main class="public-rubric-content">
-    ${pageHeading("DBMS rubric map")}
+    ${pageHeading("Retail IMS capability map")}
     <section class="panel rubric-intro">
-      <div class="rubric-eyebrow">PROJECT ASSESSMENT GUIDE</div>
-      <h3>One project. Clear evidence for each DBMS concept.</h3>
-      <p class="muted">This map connects the existing Retail Inventory &amp; Sales Intelligence System to key DBMS assessment areas. Use each evidence link to open the relevant page or documentation.</p>
+      <div class="rubric-eyebrow">PLATFORM OVERVIEW</div>
+      <h3>Connected retail operations, supported by a reliable data foundation.</h3>
+      <p class="muted">Explore how the platform brings inventory, sales, purchasing, reporting and secure access together in one connected system. Each area links to related product functionality.</p>
       <div class="rubric-summary">
-        <div><span class="rubric-total">${total}</span><span class="rubric-summary-label">proposed marks</span></div>
-        <div><span class="rubric-total">${criteria.length}</span><span class="rubric-summary-label">assessment areas</span></div>
-        <div><span class="rubric-total">1</span><span class="rubric-summary-label">integrated project</span></div>
+        <div><span class="rubric-total">${criteria.length}</span><span class="rubric-summary-label">capability areas</span></div>
+        <div><span class="rubric-total">1</span><span class="rubric-summary-label">connected platform</span></div>
+        <div><span class="rubric-total">360°</span><span class="rubric-summary-label">operational visibility</span></div>
       </div>
-      <p class="rubric-note">Weightings are a suggested combined guide, not an official course marking scheme. If your instructor provides an official rubric, its criteria and marks should take priority.</p>
     </section>
-    <section class="rubric-grid" aria-label="DBMS assessment criteria">
-      ${criteria.map((item, index) => `
+    <section class="rubric-grid" aria-label="Platform capabilities">
+      ${criteria.map((item) => `
         <article class="panel rubric-card">
           <div class="rubric-card-top">
-            <span class="rubric-number">${String(index + 1).padStart(2, "0")}</span>
+            <span class="rubric-card-kicker">PLATFORM CAPABILITY</span>
             <span class="${statusClass(item.status)}">${item.status}</span>
           </div>
           <h3>${item.name}</h3>
           <p class="rubric-evidence">${item.evidence}</p>
           <div class="rubric-card-bottom">
-            <span class="rubric-marks">${item.marks} <small>marks</small></span>
-            <a class="rubric-link" href="#login">Sign in to explore <span aria-hidden="true">→</span></a>
+            <span class="rubric-area-label">${item.label}</span>
+            <a class="rubric-link" href="#login">Explore platform <span aria-hidden="true">→</span></a>
           </div>
         </article>
       `).join("")}
     </section>
     <section class="panel rubric-legend">
-      <h3>How to read this map</h3>
+      <h3>Capability status</h3>
       <div class="rubric-legend-items">
-        <span><i class="rubric-dot implemented"></i> Implemented in the application/database</span>
-        <span><i class="rubric-dot demonstrated"></i> Demonstrated through a working lab or report</span>
-        <span><i class="rubric-dot documented"></i> Explained in project documentation</span>
+        <span><i class="rubric-dot implemented"></i> Available in the application or database</span>
+        <span><i class="rubric-dot demonstrated"></i> Available through a report or interactive lab</span>
+        <span><i class="rubric-dot documented"></i> Explained in the technical documentation</span>
       </div>
-      <p class="muted">The status describes where evidence currently exists; it is not a claim that marks have been awarded.</p>
     </section>
-
-    </main><footer class="public-footer"><span>Retail Inventory &amp; Sales Intelligence System</span><span>Database Management Systems Project</span></footer></div>
+    </main><footer class="public-footer"><span>Retail Inventory &amp; Sales Intelligence System</span><span>Connected retail operations</span></footer></div>
   `;
 }
